@@ -288,4 +288,48 @@ TestCase {
     compare(BindingModel.normalizeAddress(undefined), "")
     compare(BindingModel.normalizeAddress("0x"), "")
   }
+
+  // ------------------------------------------------- routing decision
+  //
+  // Windows open on whatever workspace is visible on the focused monitor, so a
+  // showing scratchpad is where bound apps land before routing. The old shell
+  // dropped windows whose workspace id was negative before asking for a
+  // resolution, which stranded them on the scratchpad forever: nothing retried
+  // them. The decision now lives in the model and treats a special workspace
+  // like any other "not at the target yet".
+
+  function test_shouldRoutePullsWindowOutOfSpecialWorkspace() {
+    var descriptor = { initialClass: "com.icyleaf.omawarden", workspaceId: -98 }
+    var result = { status: "apply", workspaceId: 5, follow: false, monitorName: "eDP-1" }
+    compare(BindingModel.shouldRoute(descriptor, result), true)
+  }
+
+  function test_shouldRouteSkipsWindowAlreadyAtTarget() {
+    compare(BindingModel.shouldRoute(
+      { workspaceId: 5 }, { status: "apply", workspaceId: 5 }), false)
+  }
+
+  function test_shouldRouteIgnoresUnresolvedResults() {
+    var descriptor = { workspaceId: -98 }
+    compare(BindingModel.shouldRoute(descriptor, { status: "none" }), false)
+    compare(BindingModel.shouldRoute(descriptor, { status: "pending" }), false)
+  }
+
+  function test_shouldRouteToleratesGarbage() {
+    var applied = { status: "apply", workspaceId: 5 }
+    compare(BindingModel.shouldRoute(null, applied), false)
+    compare(BindingModel.shouldRoute({ workspaceId: 5 }, null), false)
+    compare(BindingModel.shouldRoute({}, applied), true)
+  }
+
+  function test_resolveAppliesToWindowOnSpecialWorkspace() {
+    var bindings = BindingModel.normalizeBindings([
+      { class: "com\\.icyleaf\\.omawarden", target: { monitor: { id: 0 }, slot: 5 } }
+    ])
+    var result = BindingModel.resolve(
+      bindings, { initialClass: "com.icyleaf.omawarden", workspaceId: -98 }, sampleMonitors())
+    compare(result.status, "apply")
+    compare(result.workspaceId, 5)
+    compare(result.follow, false)
+  }
 }

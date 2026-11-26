@@ -137,8 +137,13 @@ and can target different physical monitors.
 Bindings are scanned in source order; the first binding whose class matches and
 whose Monitor Matcher resolves to a connected monitor applies. Same-class
 entries let one app land on different monitors across layouts. If no monitor
-matches, the window stays where it opened. Special and scratchpad workspaces
-are never targeted, and a window is only routed once.
+matches, the window stays where it opened. A window is only routed once.
+
+A window normally opens on whatever workspace is visible on the focused monitor,
+so a showing scratchpad is where bound apps land before routing. A special
+workspace is a workspace like any other for this purpose: the binding still
+applies and pulls the window out to its target slot. Scratchpads are only never
+*targeted* — no binding sends a window into one.
 
 ### Managing bindings
 

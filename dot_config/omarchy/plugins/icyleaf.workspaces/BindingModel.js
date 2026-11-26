@@ -199,6 +199,23 @@ function monitorOffset(monitor) {
   return Number(monitor.id) * 10
 }
 
+// Whether an "apply" resolution still needs a dispatch for this window.
+//
+// Kept here rather than in the shell so the policy is testable and so no caller
+// is tempted to pre-filter descriptors by workspace id — filtering out negative
+// ids before resolving is exactly what stranded bound apps on a visible
+// scratchpad, because nothing ever moved them afterwards. A window on a special
+// (scratchpad) workspace therefore routes like any other: it reports a negative
+// id, which is a real workspace, not a missing one.
+function shouldRoute(descriptor, result) {
+  if (!descriptor || !result) return false
+  if (result.status !== "apply") return false
+  var target = Number(result.workspaceId)
+  if (!isFinite(target)) return false
+  // An unknown current workspace is treated as "needs moving".
+  return Number(descriptor.workspaceId) !== target
+}
+
 function applyResult(monitor, binding) {
   return {
     status: "apply",

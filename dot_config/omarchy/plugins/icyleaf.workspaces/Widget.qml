@@ -9,6 +9,7 @@ import qs.Commons
 import qs.Ui
 import "AppIconModel.js" as AppIconModel
 import "BindingModel.js" as BindingModel
+import "RouteDispatch.js" as RouteDispatch
 
 BarWidget {
   id: root
@@ -647,11 +648,12 @@ BarWidget {
       var address = root.pendingRoutes[i]
       var descriptor = clients[address]
       if (!descriptor) continue
-      // Special/scratchpad workspaces have negative ids and are never targeted.
-      if (descriptor.workspaceId < 0) continue
+      // A window opens on whatever workspace is visible on the focused monitor,
+      // so a showing scratchpad is a normal landing spot. BindingModel.shouldRoute
+      // owns the "does this still need moving?" rule, including special workspaces.
       var result = BindingModel.resolve(root.workspaceBindings, descriptor, monitors)
       if (result.status === "apply") {
-        if (descriptor.workspaceId !== result.workspaceId) root.dispatchRoute(address, result)
+        if (BindingModel.shouldRoute(descriptor, result)) root.dispatchRoute(address, result)
         root.routedWindows[address] = true
         continue
       }
@@ -686,29 +688,17 @@ BarWidget {
     var monitors = root.bindingMonitors()
     for (var address in clients) {
       var descriptor = clients[address]
-      if (descriptor.workspaceId < 0) continue
       if (!root.classChanged(descriptor.initialClass)) continue
       var result = BindingModel.resolve(root.workspaceBindings, descriptor, monitors)
-      if (result.status !== "apply") continue
-      if (descriptor.workspaceId === result.workspaceId) continue
+      if (!BindingModel.shouldRoute(descriptor, result)) continue
       root.dispatchRoute(address, result, false)
     }
   }
 
   function dispatchRoute(address, result, followOverride) {
-    var workspace = root.quoteLua(String(result.workspaceId))
-    var window = root.quoteLua("address:" + address)
     var follow = followOverride === undefined ? result.follow : followOverride
-    follow = follow ? "true" : "false"
-    if (result.monitorName !== "") {
-      root.runLua("hl.dispatch(hl.dsp.workspace.move({ workspace = " + workspace
-        + ", monitor = " + root.quoteLua(result.monitorName) + " })); "
-        + "hl.dispatch(hl.dsp.window.move({ workspace = " + workspace
-        + ", window = " + window + ", follow = " + follow + " }))")
-    } else {
-      root.runLua("hl.dispatch(hl.dsp.window.move({ workspace = " + workspace
-        + ", window = " + window + ", follow = " + follow + " }))")
-    }
+    var script = RouteDispatch.buildRouteScript(result, address, follow)
+    if (script !== "") root.runLua(script)
   }
 
   // ---------------------------------------------------------- Binding editor
@@ -930,17 +920,21 @@ BarWidget {
       root.runLua("hl.dispatch(hl.dsp.focus({ workspace = " + root.quoteLua(String(wsId)) + " }))")
       return
     }
+    // Focusing the monitor first makes the following workspace focus create the
+    // workspace on THIS monitor rather than on whichever one happened to be
+    // focused, so the workspace never has to be moved afterwards.
     root.runLua("hl.dispatch(hl.dsp.focus({ monitor = " + root.quoteLua(root.monitorName) + " })); "
-      + "hl.dispatch(hl.dsp.workspace.move({ workspace = " + root.quoteLua(String(wsId)) + ", monitor = " + root.quoteLua(root.monitorName) + " })); "
       + "hl.dispatch(hl.dsp.focus({ workspace = " + root.quoteLua(String(wsId)) + " }));")
   }
 
   function moveWindowTo(slot) {
     var wsId = root.offset + slot
     if (!root.monitorName) return
+    // Window first: this creates the workspace. Only then can it be relocated to
+    // this monitor (a workspace.move on a missing workspace fails silently and
+    // leaves the window on whichever monitor had focus).
     root.runLua("local w = hl.get_active_window(); if not w then return end; "
-      + "hl.dispatch(hl.dsp.workspace.move({ workspace = " + root.quoteLua(String(wsId)) + ", monitor = " + root.quoteLua(root.monitorName) + " })); "
-      + "hl.dispatch(hl.dsp.window.move({ workspace = " + root.quoteLua(String(wsId)) + ", window = \"address:\" .. w.address, follow = false }));")
+      + RouteDispatch.buildMoveScript(wsId, root.monitorName, "\"address:\" .. w.address", false) + ";")
   }
 
   function focusActiveMonitorWorkspace(slot) {
@@ -955,7 +949,6 @@ BarWidget {
       return
     }
     root.runLua("hl.dispatch(hl.dsp.focus({ monitor = " + root.quoteLua(monName) + " })); "
-      + "hl.dispatch(hl.dsp.workspace.move({ workspace = " + root.quoteLua(String(wsId)) + ", monitor = " + root.quoteLua(monName) + " })); "
       + "hl.dispatch(hl.dsp.focus({ workspace = " + root.quoteLua(String(wsId)) + " }));")
   }
 
@@ -967,8 +960,7 @@ BarWidget {
     var wsId = monId * 10 + slot
 
     root.runLua("local w = hl.get_active_window(); if not w then return end; "
-      + "hl.dispatch(hl.dsp.workspace.move({ workspace = " + root.quoteLua(String(wsId)) + ", monitor = " + root.quoteLua(monName) + " })); "
-      + "hl.dispatch(hl.dsp.window.move({ workspace = " + root.quoteLua(String(wsId)) + ", window = \"address:\" .. w.address, follow = " + (follow ? "true" : "false") + " }));")
+      + RouteDispatch.buildMoveScript(wsId, monName, "\"address:\" .. w.address", follow) + ";")
   }
 
   function toggleSpecial(name) {
