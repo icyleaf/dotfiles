@@ -1,33 +1,30 @@
 {
-  "version": 1,
-  "idle": {
-    "screensaver": 30000000000000000,
-    "lock": 150
-  },
   "bar": {
-    "position": "top",
-    "transparent": true,
+    "background": "opaque",
     "layout": {
+      "center": [
+        {
+          "id": "icyleaf.workspaces"
+        }
+      ],
+      "centerBegin": [],
+      "centerEnd": [],
       "left": [
         {
           "id": "tiertek.tekscan"
         },
         {
+          "browser": "google-chrome-stable",
           "id": "ryuhzk.simfarm",
           "serverUrl": "http://192.168.10.2:8801",
-          "sshHost": "tokyo-mini4",
-          "browser": "google-chrome-stable"
+          "sshHost": "tokyo-mini4"
         },
         {
           "id": "storage-drives"
         },
         {
-          "id": "io.github.qempexe.omanager",
-          "density": "compact",
-          "cornerRadius": "4",
-          "viewMode": "split",
-          "barText": "Plugins",
-          "barDisplay": "icon"
+          "id": "io.github.juancasanueva.plugin-manager",
+          "openAs": "overlay"
         },
         {
           "id": "icyleaf.herdr"
@@ -39,18 +36,39 @@
           "id": "omarchy.indicators"
         }
       ],
-      "center": [
-        {
-          "id": "icyleaf.workspaces"
-        }
-      ],
       "right": [
         {
-          "id": "reysu.tray",
-          "expanded": true
+          "expanded": true,
+          "id": "reysu.tray"
         },
         {
-          "id": "omarchy.elsewhen",
+          "id": "metasequoia.msime"
+        },
+        {
+          "id": "icyleaf.input-fusion"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "jankeesvw.notification-center"
+        },
+        {
+          "firstDayOfWeek": "monday",
+          "format": "MM-dd HH:mm ddd",
+          "formatAlt": "dd MMMM 'W'ww yyyy",
+          "id": "local.clock",
+          "locale": "ja",
+          "showSettingsGear": false,
+          "verticalFormat": "HH\n—\nmm"
+        },
+        {
           "cities": [
             {
               "name": "Tokyo",
@@ -76,47 +94,33 @@
               "name": "Dubai",
               "zone": "Asia/Dubai"
             }
-          ]
-        },
-        {
-          "id": "metasequoia.msime"
-        },
-        {
-          "id": "lutfi.eco",
-          "showTimeInBar": false
-        },
-        {
-          "id": "icyleaf.input-fusion"
-        },
-        {
-          "id": "omarchy.bluetooth"
-        },
-        {
-          "id": "omarchy.network"
-        },
-        {
-          "id": "omarchy.audio"
-        },
-        {
-          "id": "jankeesvw.notification-center"
-        },
-        {
-          "id": "local.clock",
-          "showSettingsGear": false,
-          "format": "MM-dd HH:mm ddd",
-          "formatAlt": "dd MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm",
-          "firstDayOfWeek": "monday",
-          "locale": "ja"
+          ],
+          "id": "omarchy.elsewhen"
         },
         {
           "id": "omarchy.power",
           "showPercentage": false
         }
       ],
-      "centerBegin": [],
-      "centerEnd": []
-    }
+      "tray": []
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "ryuhzk.simfarm",
+    "local.clock",
+    "alanfortlink.clipboard",
+    "evindor.keystroke",
+    "icyleaf.polkit"
+  ],
+  "disabledPlugins": [
+    "omarchy.clipboard",
+    "icyleaf.notifications",
+    "omarchy.polkit"
+  ],
+  "idle": {
+    "lock": 150,
+    "screensaver": 30000000000000000
   },
   "plugins": [
     {
@@ -135,25 +139,19 @@
       "id": "icyleaf.modict"
     },
     {
+      "edgeMargin": 5,
       "id": "icyleaf.qalculator",
-      "position": "top",
-      "edgeMargin": 5
+      "position": "top"
     },
     {
       "id": "alanfortlink.clipboard"
     },
     {
       "id": "de.gransoftware.yank"
+    },
+    {
+      "id": "icyleaf.polkit"
     }
   ],
-  "disabledPlugins": [
-    "omarchy.clipboard",
-    "icyleaf.notifications"
-  ],
-  "cloneSourceRestores": [
-    "ryuhzk.simfarm",
-    "local.clock",
-    "alanfortlink.clipboard",
-    "evindor.keystroke"
-  ]
+  "version": 1
 }

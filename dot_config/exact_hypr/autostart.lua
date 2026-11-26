@@ -8,6 +8,11 @@ hl.on("hyprland.start", function()
   hl.exec_cmd(o.launch("keyd-application-mapper"))               -- Start keyd for app remapping
   hl.exec_cmd(o.launch("udiskie --no-automount --smart-tray"))   -- Automount drives with tray icon
 
+  -- Ensure voxtype picks up the new WAYLAND_DISPLAY after compositor starts
+  if o.cmd_present and o.cmd_present("voxtype") then
+    hl.exec_cmd("systemctl --user restart voxtype")
+  end
+
   -- Clipboard history (better than walker built-in clipboard module)
   -- hl.exec_cmd("wl-paste --type text --watch cliphist store")
   -- hl.exec_cmd("wl-paste --type image --watch cliphist store")
