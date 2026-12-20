@@ -61,6 +61,16 @@
         "slot": 5
       },
       "focus": false
+    },
+    {
+      "class": "magpie",
+      "target": {
+        "monitor": {
+          "desc": "Invalid Vendor Codename - RTK UHD demoset-1"
+        },
+        "slot": 9
+      },
+      "focus": false
     }
   ]
 }

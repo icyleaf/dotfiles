@@ -8,11 +8,11 @@
 # To replace: implement the desired behaviour directly here and remove
 # the delegation to hyprlock.
 
-if command -v "omarchy-launch-nautilus" >/dev/null 2>&1; then
-  exec "omarchy-launch-nautilus" "$@"
+if command -v "nautilus" >/dev/null 2>&1; then
+  exec uwsm-app -- nautilus "$@"
 elif command -v "nemo" >/dev/null 2>&1; then
   exec "nemo" "$@"
 else
-  echo "icy-file-manager: 'nemo' or 'omarchy-launch-nautilus' not found. Install Omarchy or implement a replacement." >&2
+  echo "icy-file-manager: 'nemo' or 'nautilus' not found. Install one of them or implement a replacement." >&2
   exit 127
 fi

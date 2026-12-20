@@ -11,23 +11,25 @@
       "centerEnd": [],
       "left": [
         {
-          "id": "tiertek.tekscan"
+          "id": "omarchy.agents",
+          "providers": {
+            "deepseek": {
+              "enabled": false
+            }
+          }
         },
         {
-          "browser": "google-chrome-stable",
           "id": "ryuhzk.simfarm",
+          "browser": "google-chrome-stable",
           "serverUrl": "http://192.168.10.2:8801",
           "sshHost": "tokyo-mini4"
         },
         {
-          "id": "storage-drives"
-        },
-        {
           "id": "io.github.juancasanueva.plugin-manager",
-          "openAs": "overlay"
-        },
-        {
-          "id": "icyleaf.herdr"
+          "openAs": "overlay",
+          "watching": [
+            "icyleaf.bitwarden"
+          ]
         },
         {
           "id": "icyleaf.resources"
@@ -42,7 +44,7 @@
           "id": "reysu.tray"
         },
         {
-          "id": "metasequoia.msime"
+          "id": "jankeesvw.notification-center"
         },
         {
           "id": "icyleaf.input-fusion"
@@ -54,10 +56,16 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
-          "id": "jankeesvw.notification-center"
+          "id": "omarchy.microphone"
+        },
+        {
+          "id": "omarchy.monitor"
         },
         {
           "firstDayOfWeek": "monday",
@@ -109,15 +117,20 @@
   "cloneSourceRestores": [
     "ryuhzk.simfarm",
     "local.clock",
-    "alanfortlink.clipboard",
     "evindor.keystroke",
-    "icyleaf.polkit"
+    "icyleaf.polkit",
+    "alanfortlink.clipboard"
   ],
   "disabledPlugins": [
-    "omarchy.clipboard",
     "icyleaf.notifications",
-    "omarchy.polkit"
+    "omarchy.polkit",
+    "omarchy.clipboard",
+    "storage-drives",
+    "io.github.aadityapageni.control-center"
   ],
+  "dock": {
+    "visibility": "off"
+  },
   "idle": {
     "lock": 150,
     "screensaver": 30000000000000000
@@ -144,13 +157,16 @@
       "position": "top"
     },
     {
-      "id": "alanfortlink.clipboard"
-    },
-    {
       "id": "de.gransoftware.yank"
     },
     {
       "id": "icyleaf.polkit"
+    },
+    {
+      "id": "alanfortlink.clipboard"
+    },
+    {
+      "id": "io.voxtype.settings"
     }
   ],
   "version": 1

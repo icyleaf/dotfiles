@@ -1,6 +1,10 @@
 [Hotkey]
 # Enumerate when holding modifier of Toggle key
 # EnumerateWithTriggerKeys=True
+# Consume redundant Activate/Deactivate key
+# ConsumeRedundantActivateKeys=False
+# Temporarily Toggle Input Method
+AltTriggerKeys=
 # Enumerate Input Method Forward
 # EnumerateForwardKeys=
 # Enumerate Input Method Backward
@@ -10,19 +14,16 @@
 # Time limit in milliseconds for triggering modifier key shortcuts
 # ModifierOnlyKeyTimeout=250
 
-[Hotkey/TriggerKeys]
-0=Control+space
-1=Zenkaku_Hankaku
-2=Hangul
+# [Hotkey/TriggerKeys]
+# 0=Control+space
+# 1=Zenkaku_Hankaku
+# 2=Hangul
 
 # [Hotkey/ActivateKeys]
 # 0=Hangul_Hanja
 
 # [Hotkey/DeactivateKeys]
 # 0=Hangul_Romaja
-
-[Hotkey/AltTriggerKeys]
-0=Shift+Shift_L
 
 # [Hotkey/EnumerateGroupForwardKeys]
 # 0=Super+space
@@ -51,7 +52,7 @@ ActiveByDefault=True
 # Reset state on Focus In
 # resetStateWhenFocusIn=No
 # Share Input State
-# ShareInputState=No
+ShareInputState=All
 # Show preedit in application
 # PreeditEnabledByDefault=True
 # Show Input Method Information when switch input method
@@ -81,3 +82,7 @@ DefaultPageSize=9
 # Interval of saving user data in minutes
 # AutoSavePeriod=30
 
+[Hotkey/TriggerKeys]
+0=Control+space
+1=Zenkaku_Hankaku
+2=Hangul
