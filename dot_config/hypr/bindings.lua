@@ -102,6 +102,12 @@ o.rebind("SUPER + comma", "Bitwarden", function()
   hl.dispatch(hl.dsp.exec_cmd("omarchy-shell shell toggle icyleaf.bitwarden"))
 end)
 
+-- Omarchy already claims three-finger up/down for qconsole and the root menu.
+-- Unset those two before reusing them for Mirador; Hyprland rejects a second
+-- gesture on the same fingers and direction.
+hl.gesture({ fingers = 3, direction = "up", action = "unset" })
+hl.gesture({ fingers = 3, direction = "down", action = "unset" })
+
 hl.gesture({
   fingers = 3,
   direction = "up",
@@ -121,6 +127,6 @@ hl.gesture({
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end

@@ -65,17 +65,24 @@ hl.monitor({
 -- })
 
 -- 3. Tokyo/Work displays
+-- Positions are explicit so the monitors tile edge-to-edge with no dead zones.
+-- auto-left / auto-center-up glued the portable monitor to DP-1's left edge
+-- (x=-10) while eDP-1 starts at x=0, leaving a 10px uncovered strip that
+-- trapped the pointer. Logical layout now:
+--   DP-1 (1620x1080) above eDP-1, left-aligned at x=0
+--   HS-140KP (1920x1080) directly left of eDP-1, flush at x=0
 hl.monitor({
   output = "desc:YTH HS-140KP",
-  mode = "3840x2160@60",
-  position = "auto-left",
-  scale = 2
+  mode = "3840x2160@59.98",
+  position = "-1920x0",
+  scale = 2,
+  icc = "/home/icyleaf/.local/share/icc/yth-hs140kp.icc"
 })
 
 hl.monitor({
   output = "desc:Invalid Vendor Codename - RTK UHD demoset-1",
   mode = "3240x2160@60",
-  position = "auto-center-up",
+  position = "0x-1080",
   scale = 2
 })
 
