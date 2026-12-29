@@ -35,7 +35,6 @@ o.bind("SUPER + SHIFT + P", "Orbit Quick Launcher", "omarchy-shell shell toggle 
 o.rebind("SUPER + ALT + D", "Docker",  "icy-launch-tui lazydocker")
 o.rebind("SUPER + F1", "Activity", "icy-launch-tui btop")
 o.bind("SUPER + F2", "System Monitor", "omarchy-shell icyleaf.resources toggle")
-o.rebind("SUPER + slash", "Passwords", "uwsm app -- flatpak run com.bitwarden.desktop")
 
 -- Qalculator overlay (Raycast-style). SUPER + = is the unbound code:21.
 o.rebind("SUPER + code:21", "Qalculator", "omarchy-shell shell toggle icyleaf.qalculator")
@@ -98,9 +97,19 @@ o.bind("SUPER + SHIFT + W", "Mirador", function()
   hl.dispatch(hl.dsp.exec_cmd("omarchy-shell shell summon mirador '{}'"))
 end)
 
-o.rebind("SUPER + comma", "Bitwarden", function()
-  hl.dispatch(hl.dsp.exec_cmd("omarchy-shell shell toggle icyleaf.bitwarden"))
-end)
+function o.summon_omawarden()
+  local win = hl.get_window([[class:^com\.icyleaf\.omawarden$]])
+  if win then
+    hl.dispatch(hl.dsp.focus({ window = "address:" .. win.address }))
+  else
+    hl.exec_cmd(o.launch("Omawarden"))
+  end
+end
+
+if o.bind_expressions then
+  o.bind_expressions[o.summon_omawarden] = "o.summon_omawarden"
+end
+o.rebind("SUPER + comma", "Omawarden", o.summon_omawarden)
 
 -- Omarchy already claims three-finger up/down for qconsole and the root menu.
 -- Unset those two before reusing them for Mirador; Hyprland rejects a second

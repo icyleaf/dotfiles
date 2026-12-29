@@ -53,16 +53,6 @@
       "focus": false
     },
     {
-      "class": "com.icyleaf.omawarden",
-      "target": {
-        "monitor": {
-          "desc": "Tianma Microelectronics Ltd. TL140ADXP24-0"
-        },
-        "slot": 5
-      },
-      "focus": false
-    },
-    {
       "class": "magpie",
       "target": {
         "monitor": {

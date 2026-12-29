@@ -23,8 +23,10 @@ o.window({ class = "^chrome-.*__-Simfarm$" }, {
 })
 
 o.window({ class = "org.quickshell", title = "(MODICT)" }, { float = true, center = true })
-o.window({ class = "org.quickshell", title = "(Bitwarden)" }, {
+
+-- omawarden app
+o.window({ class = "^com\\.icyleaf\\.omawarden$" }, {
   float = true,
   center = true,
-  size = { 1152, 768 }
+  size = { 1100, 740 },
 })
