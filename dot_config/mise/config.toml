@@ -1,14 +1,13 @@
 [tools]
 antigravity-cli = "latest"
 bun = "latest"
-claude = "latest"
-codex = "latest"
-crush = "latest"
 gh = "latest"
 node = "latest"
 opencode = "latest"
-ruby = "3.4.5"
-talosctl = "latest"
+pnpm = "12.31.0"
+python = "3.15.3"
+ruby = "latest"
+talosctl = "1.15.0"
 
 [settings]
 minimum_release_age = "0"

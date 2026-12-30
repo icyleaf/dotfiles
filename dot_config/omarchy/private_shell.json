@@ -75,6 +75,7 @@
           "verticalFormat": "HH\n—\nmm"
         },
         {
+          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Tokyo",
@@ -83,6 +84,13 @@
             {
               "name": "Beijing",
               "zone": "Asia/Shanghai"
+            },
+            {
+              "name": "Bangkok",
+              "zone": "Asia/Bangkok",
+              "lat": 13.75398,
+              "lon": 100.50144,
+              "region": "TH"
             },
             {
               "name": "Los Angeles",
@@ -100,8 +108,7 @@
               "name": "Dubai",
               "zone": "Asia/Dubai"
             }
-          ],
-          "id": "omarchy.elsewhen"
+          ]
         },
         {
           "id": "omarchy.power",

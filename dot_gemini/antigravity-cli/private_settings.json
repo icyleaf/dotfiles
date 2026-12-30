@@ -1,7 +1,7 @@
 {
+  "altScreenMode": "always",
   "colorScheme": "dark",
-  "enableTelemetry": false,
-  "model": "Gemini 3.8 Flash (Medium)",
+  "model": "Gemini Hydrogen (Medium)",
   "permissions": {
     "allow": [
       "command(git)",
@@ -50,6 +50,11 @@
     ]
   },
   "showFeedbackSurvey": false,
+  "statusLine": {
+    "type": "command",
+    "command": "/home/icyleaf/.config/deja/bin/deja-hook statusline",
+    "stack_with_default": true
+  },
   "toolPermission": "always-proceed",
   "trustedWorkspaces": [
     "/home/icyleaf"
