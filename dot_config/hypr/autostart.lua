@@ -7,6 +7,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd(o.launch("synology-drive"))                        -- Synology Drive
   hl.exec_cmd(o.launch("keyd-application-mapper"))               -- Start keyd for app remapping
   hl.exec_cmd(o.launch("udiskie --no-automount --smart-tray"))   -- Automount drives with tray icon
+  hl.exec_cmd(o.launch("magpie tray"))                           -- Magpie in the menu bar
 
   -- Ensure voxtype picks up the new WAYLAND_DISPLAY after compositor starts
   if o.cmd_present and o.cmd_present("voxtype") then
