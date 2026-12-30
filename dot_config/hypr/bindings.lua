@@ -18,6 +18,8 @@ hl.unbind("SUPER + CTRL + ALT + B")
 hl.unbind("SUPER + CTRL + ALT + W")
 hl.unbind("SUPER + SHIFT + B")
 hl.unbind("SUPER + CTRL + S")
+hl.unbind("SUPER + slash")       -- No monitor scaling up on Super+/
+hl.unbind("SUPER + ALT + slash") -- No monitor scaling down on Super+Alt+/
 
 -- 2. Personal customized keys (using o.rebind to replace Omarchy defaults cleanly)
 o.rebind("SUPER + T", "Terminal", "uwsm-app -- xdg-terminal-exec --dir=\"$(icy-cmd-terminal-cwd)\"")
@@ -97,19 +99,7 @@ o.bind("SUPER + SHIFT + W", "Mirador", function()
   hl.dispatch(hl.dsp.exec_cmd("omarchy-shell shell summon mirador '{}'"))
 end)
 
-function o.summon_omawarden()
-  local win = hl.get_window([[class:^com\.icyleaf\.omawarden$]])
-  if win then
-    hl.dispatch(hl.dsp.focus({ window = "address:" .. win.address }))
-  else
-    hl.exec_cmd(o.launch("Omawarden"))
-  end
-end
-
-if o.bind_expressions then
-  o.bind_expressions[o.summon_omawarden] = "o.summon_omawarden"
-end
-o.rebind("SUPER + comma", "Omawarden", o.summon_omawarden)
+o.rebind("SUPER + comma", "Omawarden", "Omawarden --toggle")
 
 -- Omarchy already claims three-finger up/down for qconsole and the root menu.
 -- Unset those two before reusing them for Mirador; Hyprland rejects a second
